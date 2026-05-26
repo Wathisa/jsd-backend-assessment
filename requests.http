@@ -19,3 +19,14 @@ Content-Type: application/json
 
 ### Get one product by id
 GET http://localhost:3000/products/2
+
+
+### Update product by id
+PATCH http://localhost:3000/products/2
+Content-Type: application/json
+
+{
+  "name": "Large Ceramic Mug",
+  "price": 220,
+  "quantity": 6
+}

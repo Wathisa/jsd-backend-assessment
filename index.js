@@ -67,6 +67,23 @@ app.get("/products/:id", (req, res) => {
   res.status(200).json(product);
 });
 
+app.patch("/products/:id", (req, res) => {
+  const { id } = req.params;
+  const { name, price, quantity } = req.body;
+
+  const product = products.find((product) => product.id === id);
+
+  if (!product) {
+    return res.status(404).json({ message: "Product not found" });
+  }
+
+  if (name !== undefined) product.name = name;
+  if (price !== undefined) product.price = price;
+  if (quantity !== undefined) product.quantity = quantity;
+
+  res.status(200).json(product);
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
