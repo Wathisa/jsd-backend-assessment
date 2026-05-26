@@ -24,6 +24,12 @@ let products = [
     price: 120,
     quantity: 10,
   },
+  {
+    id: "4",
+    name: "Desk Plant",
+    price: 150,
+    quantity: 6,
+  },
 ];
 
 app.get("/", (req, res) => {
@@ -82,6 +88,20 @@ app.patch("/products/:id", (req, res) => {
   if (quantity !== undefined) product.quantity = quantity;
 
   res.status(200).json(product);
+});
+
+app.delete("/products/:id", (req, res) => {
+  const { id } = req.params;
+
+  const productIndex = products.findIndex((product) => product.id === id);
+
+  if (productIndex === -1) {
+    return res.status(404).json({ message: "Product not found" });
+  }
+
+  products.splice(productIndex, 1);
+
+  res.status(200).json({ message: "Product deleted successfully" });
 });
 
 app.listen(PORT, () => {
