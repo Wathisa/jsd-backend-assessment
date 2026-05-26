@@ -5,7 +5,26 @@ const PORT = 3000;
 
 app.use(express.json());
 
-let products = [];
+let products = [
+  {
+    id: "1",
+    name: "Tote Bag",
+    price: 250,
+    quantity: 5,
+  },
+  {
+    id: "2",
+    name: "Ceramic Mug",
+    price: 180,
+    quantity: 8,
+  },
+  {
+    id: "3",
+    name: "Notebook Set",
+    price: 120,
+    quantity: 10,
+  },
+];
 
 app.get("/", (req, res) => {
   res.json({ message: "Backend assessment server is running" });
@@ -34,6 +53,18 @@ app.post("/products", (req, res) => {
   products.push(newProduct);
 
   res.status(201).json(newProduct);
+});
+
+app.get("/products/:id", (req, res) => {
+  const { id } = req.params;
+
+  const product = products.find((product) => product.id === id);
+
+  if (!product) {
+    return res.status(404).json({ message: "Product not found" });
+  }
+
+  res.status(200).json(product);
 });
 
 app.listen(PORT, () => {

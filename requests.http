@@ -11,7 +11,11 @@ POST http://localhost:3000/products
 Content-Type: application/json
 
 {
-  "name": "Keyboard",
-  "price": 49.99,
-  "quantity": 1
+  "name": "Desk Plant",
+  "price": 150,
+  "quantity": 6
 }
+
+
+### Get one product by id
+GET http://localhost:3000/products/2
