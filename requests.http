@@ -6,6 +6,10 @@ GET http://localhost:3000/
 GET http://localhost:3000/products
 
 
+### Filter products by name
+GET http://localhost:3000/products?name=mug
+
+
 ### Add a product
 POST http://localhost:3000/products
 Content-Type: application/json

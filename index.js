@@ -37,6 +37,16 @@ app.get("/", (req, res) => {
 });
 
 app.get("/products", (req, res) => {
+  const { name } = req.query;
+
+  if (name) {
+    const filteredProducts = products.filter((product) =>
+      product.name.toLowerCase().includes(name.toLowerCase()),
+    );
+
+    return res.status(200).json(filteredProducts);
+  }
+
   res.status(200).json(products);
 });
 
